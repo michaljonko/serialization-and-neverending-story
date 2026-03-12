@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package io.github.michaljonko.jug.serialization;
+
+option java_multiple_files = true;
+option java_package = "io.github.michaljonko.jug.serialization.proto";
+option java_outer_classname = "JUGProto";
+
+message JUG {
+  string name = 1;
+  Address address = 2;
+  Contact contact = 3;
+  repeated Member committee = 4;
+  int32 number_of_members = 5;
+  double average_meeting_fill = 6;
+
+  message Address {
+    string city = 1;
+    string zip = 2;
+    string street = 3;
+  }
+
+  message Contact {
+    string email = 1;
+    string phone = 2;
+  }
+
+  message Member {
+    string name = 1;
+    string surname = 2;
+    Contact contact = 3;
+  }
+}
