@@ -22,7 +22,7 @@ import io.github.michaljonko.jug.serialization.vo.Stats;
 @BenchmarkMode({ Mode.Throughput })
 @OutputTimeUnit(TimeUnit.MICROSECONDS)
 @Fork(value = 1, warmups = 1, jvmArgs = { "-Xms128m", "-Xmx128m" })
-@Measurement(iterations = 10, time = 5, timeUnit = TimeUnit.SECONDS)
+@Measurement(iterations = 6, time = 5, timeUnit = TimeUnit.SECONDS)
 @Warmup(iterations = 3, time = 5, timeUnit = TimeUnit.SECONDS)
 public class StatsSerializationBenchmark {
 

@@ -6,7 +6,7 @@ plugins {
 }
 
 wrapper {
-	gradleVersion = '8.14.4'
+	gradleVersion = '8.14.5'
 	distributionType = Wrapper.DistributionType.BIN
 }
 
@@ -24,13 +24,13 @@ repositories {
 
 dependencies {
 	implementation group: 'com.esotericsoftware', name: 'kryo', version: '5.6.2'
-	implementation group: 'org.apache.fory', name: 'fory-core', version: '0.15.0'
-	implementation group: 'org.apache.fory', name: 'fory-format', version: '0.15.0'
-	implementation group: 'com.fasterxml.jackson.core', name: 'jackson-databind', version: '2.21.1'
-	implementation group: 'com.google.code.gson', name: 'gson', version: '2.13.2'
-	implementation group: 'com.google.code.gson', name: 'gson-extras', version: '2.13.2-rc1'
-	implementation group: 'com.google.protobuf', name: 'protobuf-java', version: '4.33.5'
-	implementation group: 'com.google.protobuf', name: 'protobuf-java-util', version: '4.33.5'
+	implementation group: 'org.apache.fory', name: 'fory-core', version: '1.1.0'
+	implementation group: 'org.apache.fory', name: 'fory-format', version: '1.1.0'
+	implementation group: 'com.fasterxml.jackson.core', name: 'jackson-databind', version: '2.22.0'
+	implementation group: 'com.google.code.gson', name: 'gson', version: '2.14.0'
+	implementation group: 'com.google.guava', name: 'guava', version: '33.6.0-jre'
+	implementation group: 'com.google.protobuf', name: 'protobuf-java', version: '4.35.0'
+	implementation group: 'com.google.protobuf', name: 'protobuf-java-util', version: '4.35.0'
 
 	testImplementation group: 'org.junit.jupiter', name: 'junit-jupiter', version: '6.0.3'
 	testRuntimeOnly group: 'org.junit.platform', name: 'junit-platform-launcher', version: '6.0.3'
@@ -42,15 +42,16 @@ test {
 
 protobuf {
 	protoc {
-		artifact = 'com.google.protobuf:protoc:4.33.5'
+		artifact = 'com.google.protobuf:protoc:4.35.0'
 	}
 }
 
 def reportsJmhDirectory = project.getLayout().getBuildDirectory().dir("reports/jmh")
 def profilersJmhDirectory = project.getLayout().getBuildDirectory().dir("reports/jmh/profiler")
+def asyncLibPath = "/home/michaljonko/Tools/async-profiler/v4.4/lib"
 
 jmh {
-	def async = "async:output=jfr;direction=forward;event=cpu;alloc=128k;interval=10000;dir=${profilersJmhDirectory.get().toString()};libPath=/home/michaljonko/Tools/async-profiler/v4.3/lib/libasyncProfiler.so"
+	def async = "async:output=jfr;direction=forward;event=cpu;alloc=64k;interval=10000;dir=${profilersJmhDirectory.get().toString()};libPath=${asyncLibPath}/libasyncProfiler.so"
 
 	includes = ['\\w+Benchmark'] // include pattern (regular expression) for benchmarks to be executed
 	profilers = [async, 'gc'] // Use profilers to collect additional data. Supported profilers: [cl, comp, gc, stack, perf, perfnorm, perfasm, xperf, xperfasm, hs_cl, hs_comp, hs_gc, hs_rt, hs_thr, async]
